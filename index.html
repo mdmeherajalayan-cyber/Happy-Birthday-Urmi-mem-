@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ওর্মি ম্যাম</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #2b1055, #120524, #090214);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    #rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .rain-text {
+      position: absolute;
+      top: -60px;
+      font-weight: bold;
+      white-space: nowrap;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+      animation: fall linear forwards;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-60px) rotate(-5deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(5deg); opacity: 0; }
+    }
+
+    .page {
+      display: none;
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 105, 180, 0.25);
+      animation: fadeInScale 0.8s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      color: #120524;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .icon {
+      font-size: 52px;
+      margin-bottom: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .photo-frame {
+      width: 165px;
+      height: 190px;
+      margin: 6px auto 16px;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffd700, #ff416c, #70a1ff);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.45);
+    }
+
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 25px;
+      background: linear-gradient(to right, #ffd700, #ff85a2, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #f1f5f9;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 65, 108, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 65, 108, 0.65);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-right: 8px;
+      box-shadow: none;
+    }
+
+    .music-indicator {
+      font-size: 13px;
+      color: #feca57;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .signature {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #ffd700;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="rain-container"></div>
+
+  <!-- পেজ ১: ওয়েলকাম -->
+  <div class="page active" id="page1">
+    <div class="badge">SPECIAL TRIBUTE</div>
+    <div class="icon">🩺✨</div>
+    <h1>ওয়েলকাম ওর্মি ম্যাম</h1>
+    <p>আপনার জন্য ছোট্ট একটি বিশেষ আয়োজন। শুরু করতে নিচের বাটনে ক্লিক করুন।</p>
+    <button class="btn" onclick="startCelebration()">শুরু করুন ➔</button>
+  </div>
+
+  <!-- পেজ ২: ছবি + Happy Birthday + মিউজিক + টেক্সট বৃষ্টি -->
+  <div class="page" id="page2">
+    <div class="badge">BIRTHDAY CELEBRATION</div>
+    <div class="photo-frame">
+      <img src="ormi.jpg" class="photo" alt="ডা. ওর্মি ম্যাম">
+    </div>
+    <h1>Happy Birthday ওর্মি ম্যাম</h1>
+    <div class="music-indicator" id="musicStatus">🎵 জন্মদিনের সুর বাজছে...</div>
+    <p>
+      আজকের এই বিশেষ দিনটি আপনার জীবনে বয়ে আনুক অনাবিল আনন্দ, সুস্বাস্থ্য এবং অফুরন্ত প্রশান্তি।
+    </p>
+    <button class="btn" onclick="goToPage(3)">শুভেচ্ছা বার্তা পড়ুন ➔</button>
+  </div>
+
+  <!-- পেজ ৩: শুভেচ্ছা মেসেজ -->
+  <div class="page" id="page3">
+    <div class="badge">HEARTFELT WISHES</div>
+    <div class="icon">💐🩺</div>
+    <h1>শ্রদ্ধেয় ওর্মি ম্যাম,</h1>
+    <p>
+      একজন আদর্শ চিকিৎসক হিসেবে আপনার মমতা, ধৈর্য এবং মানুষের প্রতি নিঃস্বার্থ সেবা আমাদের সবার জন্য অনুপ্রেরণা। 
+      জন্মদিনের এই শুভক্ষণে প্রার্থনা করি—আপনার প্রতিটি দিন হোক সাফল্যমণ্ডিত ও সুন্দর।
+    </p>
+    <button class="btn btn-secondary" onclick="goToPage(2)">⬅ পেছনে</button>
+    <button class="btn" onclick="goToPage(4)">পরবর্তী ➔</button>
+  </div>
+
+  <!-- পেজ ৪: সমাপ্তি -->
+  <div class="page" id="page4">
+    <div class="badge">BEST WISHES ALWAYS</div>
+    <div class="icon">🌟💖</div>
+    <h1>শুভ জন্মদিন, ম্যাম!</h1>
+    <p>
+      সৃষ্টিকর্তা আপনাকে সর্বদা সুস্থ, নিরাপদ ও হাসিখুশি রাখুন। আপনার আগামী দিনগুলো আরও উজ্জ্বল হোক।
+    </p>
+    <div class="signature">— শ্রদ্ধান্তে, মেহেরাজ</div>
+    <br>
+    <button class="btn btn-secondary" onclick="goToPage(1)">আবার দেখুন ↻</button>
+  </div>
+
+  <script>
+    let rainInterval = null;
+    let isPlaying = false;
+    let audioCtx = null;
+
+    function goToPage(pageNum) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + pageNum).classList.add('active');
+    }
+
+    function startCelebration() {
+      goToPage(2);
+      startTextRain();
+      playBirthdayTune();
+    }
+
+    function startTextRain() {
+      if (rainInterval) return;
+      const container = document.getElementById('rain-container');
+      const colors = ['#ffd700', '#ff85a2', '#7bed9f', '#70a1ff', '#ffffff', '#feca57'];
+
+      rainInterval = setInterval(() => {
+        const drop = document.createElement('div');
+        drop.classList.add('rain-text');
+        drop.innerText = 'Happy Birthday ওর্মি ম্যাম';
+        
+        drop.style.left = Math.random() * 85 + 'vw';
+        drop.style.fontSize = (Math.random() * 8 + 13) + 'px';
+        drop.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        const duration = Math.random() * 3 + 4;
+        drop.style.animationDuration = duration + 's';
+
+        container.appendChild(drop);
+
+        setTimeout(() => {
+          drop.remove();
+        }, duration * 1000);
+      }, 350);
+    }
+
+    function playBirthdayTune() {
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('musicStatus').style.display = 'block';
+
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      const notes = [
+        [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.2],
+        [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.2],
+        [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.2],
+        [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.4]
+      ];
+
+      function playLoop() {
+        let time = audioCtx.currentTime + 0.1;
+        notes.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+          
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.exponentialRampToValueAtTime(0.18, time + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(time);
+          osc.stop(time + dur);
+          time += dur + 0.06;
+        });
+
+        const totalTime = notes.reduce((acc, n) => acc + n[1] + 0.06, 0) * 1000;
+        setTimeout(playLoop, totalTime + 800);
+      }
+
+      playLoop();
+    }
+  </script>
+</body>
+  </html>
